@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -216,3 +217,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+=======
+backend/.env
+.env
+*.env
+frontend/node_modules/
+node_modules/
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+>>>>>>> feature/Lead-Generator-Enhancement

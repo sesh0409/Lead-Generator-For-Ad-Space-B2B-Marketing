@@ -1,0 +1,902 @@
+:root {
+  --navy: #0f172a;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --green: #059669;
+  --red: #dc2626;
+  --amber: #d97706;
+  --slate: #475569;
+  --muted: #64748b;
+  --light: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --soft-blue: #eff6ff;
+  --soft-green: #ecfdf5;
+  --soft-red: #fef2f2;
+  --shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: var(--navy);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.homePage,
+.configPage,
+.appPage {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.homePage {
+  display: grid;
+  place-items: center;
+}
+
+.heroBox {
+  width: min(920px, 100%);
+  background: var(--card);
+  border-radius: 30px;
+  padding: 52px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.badge {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--soft-blue);
+  color: var(--blue-dark);
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.heroBox h1,
+.configHeader h1,
+.topbar h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -0.8px;
+}
+
+.heroBox p,
+.configHeader p,
+.topbar p {
+  color: var(--slate);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.linkButton,
+.primaryBtn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+}
+
+.linkButton:hover,
+.primaryBtn:hover {
+  background: var(--blue-dark);
+}
+
+.secondaryBtn {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--navy);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+.configHeader,
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.configCard {
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.agentStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.agentStrip div {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 900;
+}
+
+.agentStrip svg {
+  color: var(--blue);
+}
+
+.agentStrip span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  margin-top: 20px;
+}
+
+label {
+  font-weight: 800;
+  color: #334155;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.filterBox,
+.industryBox {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: var(--slate);
+}
+
+.chip:hover {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.chip.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.agentChecklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.agentChecklist span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--soft-green);
+  color: #047857;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.configActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.dangerBtn {
+  background: var(--soft-red);
+  color: var(--red);
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 900;
+}
+
+.runBar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.runStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  color: var(--blue-dark);
+}
+
+.runStatus.running {
+  color: var(--amber);
+}
+
+.runStatus.completed,
+.runStatus.completed-with-mock-data,
+.runStatus.completed---no-leads-found {
+  color: var(--green);
+}
+
+.runStatus.failed {
+  color: var(--red);
+}
+
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.summaryCards div {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+.summaryCards span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.summaryCards strong {
+  font-size: 26px;
+}
+
+.tableWrapper {
+  background: white;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f1f5f9;
+  color: #334155;
+  text-align: left;
+  padding: 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.companyLink {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-weight: 900;
+  padding: 0;
+}
+
+.companyLink:hover {
+  text-decoration: underline;
+}
+
+.scorePill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 46px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 900;
+}
+
+.actionGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.approveBtn,
+.rejectBtn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 900;
+}
+
+.approveBtn {
+  background: var(--soft-green);
+  color: var(--green);
+}
+
+.approveBtn.active {
+  background: var(--green);
+  color: white;
+}
+
+.rejectBtn {
+  background: var(--soft-red);
+  color: var(--red);
+}
+
+.rejectBtn.active {
+  background: var(--red);
+  color: white;
+}
+
+.loadingBox {
+  padding: 52px;
+  text-align: center;
+  color: var(--slate);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 24px;
+}
+
+.centerModal {
+  width: min(880px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
+}
+
+.contactModal,
+.horizontalContactModal {
+  width: min(1180px, 97vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
+}
+
+.largeModal {
+  width: min(1080px, 96vw);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.modalHeader h2 {
+  margin: 0;
+}
+
+.modalHeader p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.iconBtn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 12px;
+  padding: 9px;
+  height: fit-content;
+}
+
+.leadPreview {
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.leadPreview h3 {
+  margin: 0 0 8px;
+}
+
+.leadPreview p {
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+.leadTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leadTags span {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.summaryCard {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.summaryCard span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.summaryCard strong {
+  font-size: 22px;
+}
+
+.summaryCard.highlight {
+  background: var(--soft-blue);
+  border-color: #bfdbfe;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.horizontalContactList {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 4px 18px;
+  scroll-snap-type: x mandatory;
+}
+
+.horizontalContactList::-webkit-scrollbar {
+  height: 10px;
+}
+
+.horizontalContactList::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+.horizontalContactList::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.horizontalContactCard {
+  flex: 0 0 360px;
+  min-height: 360px;
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  scroll-snap-align: start;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+.horizontalContactCard:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.contactCard {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.contactCard:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.selectedContact {
+  border-color: var(--blue);
+  background: var(--soft-blue);
+}
+
+.contactTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contactTop h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.contactTop p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.contactSelect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contactSelect input,
+.contactTop input {
+  width: 16px;
+  height: 16px;
+}
+
+.visibilityBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-weight: 800;
+}
+
+.visibilityBtn:hover {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.contactBody h3 {
+  margin: 0;
+}
+
+.contactTitle {
+  color: var(--muted);
+  margin: 6px 0 14px;
+}
+
+.contactRow {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 10px;
+  margin: 11px 0;
+  align-items: start;
+}
+
+.contactRow span {
+  color: var(--muted);
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.contactRow strong {
+  word-break: break-word;
+  font-size: 13px;
+  color: #334155;
+}
+
+.contactActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.contactActions .secondaryBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blurred {
+  filter: blur(5px);
+  user-select: none;
+}
+
+.emptyContacts,
+.emptyState {
+  width: 100%;
+  padding: 42px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.downloadBar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  background: white;
+  position: sticky;
+  bottom: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.downloadBar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.downloadBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 900;
+}
+
+.downloadBtn:hover {
+  background: #020617;
+}
+
+.contactModalInfo {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.contactModalInfo h3 {
+  margin: 0 0 8px;
+}
+
+.contactModalInfo p {
+  margin: 0;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+.contactMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.contactMeta span {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 11px;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media (max-width: 950px) {
+  .agentStrip,
+  .formGrid,
+  .summaryCards,
+  .summaryGrid,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .configHeader,
+  .topbar,
+  .runBar,
+  .configActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroBox {
+    padding: 30px;
+  }
+
+  .heroBox h1,
+  .configHeader h1,
+  .topbar h1 {
+    font-size: 28px;
+  }
+
+  .homePage,
+  .configPage,
+  .appPage {
+    padding: 20px;
+  }
+
+  .centerModal,
+  .contactModal,
+  .horizontalContactModal {
+    padding: 22px;
+  }
+
+  .horizontalContactCard {
+    flex-basis: 320px;
+  }
+
+  .downloadBar {
+    flex-direction: column;
+  }
+
+  .downloadBtn,
+  .primaryBtn,
+  .secondaryBtn,
+  .dangerBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroBox h1,
+  .configHeader h1,
+  .topbar h1 {
+    font-size: 24px;
+  }
+
+  .summaryCards strong,
+  .summaryCard strong {
+    font-size: 22px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+  }
+
+  .horizontalContactCard {
+    flex-basis: 285px;
+  }
+
+  .contactRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .modalHeader {
+    align-items: flex-start;
+  }
+}
